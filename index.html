@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weng Junxi | Aspiring Cybersecurity Analyst</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-primary: #0a0e14;
+            --bg-secondary: #121820;
+            --bg-card: #1a1f2e;
+            --accent-green: #00ff88;
+            --accent-cyan: #00d4ff;
+            --text-primary: #e6e9f0;
+            --text-secondary: #8892a6;
+            --border-color: rgba(0, 255, 136, 0.15);
+            --shadow-glow: 0 0 40px rgba(0, 255, 136, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated background grid */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* Glowing orb effect */
+        body::after {
+            content: '';
+            position: fixed;
+            top: -50%;
+            right: -20%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            animation: orbPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes orbPulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.6;
+                transform: scale(1.1);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        .hero-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-green);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.2s forwards;
+        }
+
+        .hero-label::before {
+            content: '> ';
+            color: var(--accent-cyan);
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.4s forwards;
+            line-height: 1.1;
+        }
+
+        .hero-tagline {
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            color: var(--text-secondary);
+            margin-bottom: 50px;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.6s forwards;
+        }
+
+        .hero-tagline span {
+            color: var(--accent-green);
+            font-weight: 400;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 40px;
+            background: transparent;
+            color: var(--accent-green);
+            border: 2px solid var(--accent-green);
+            text-decoration: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 0.8s forwards;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-green);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover {
+            color: var(--bg-primary);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-green);
+        }
+
+        /* About Section */
+        .about-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--accent-green) 0%, var(--accent-cyan) 100%);
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .about-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        /* Featured Project */
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-glow);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 60px rgba(0, 255, 136, 0.25);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%);
+            padding: 40px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .project-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .project-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .project-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .project-screenshots {
+            padding: 40px;
+            background: var(--bg-secondary);
+        }
+
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .screenshot-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .screenshot-item:hover {
+            border-color: var(--accent-green);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .screenshot-item:hover img {
+            transform: scale(1.02);
+        }
+
+        .screenshot-caption {
+            padding: 12px 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-align: center;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .project-details {
+            padding: 40px;
+        }
+
+        .detail-section {
+            margin-bottom: 40px;
+        }
+
+        .detail-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--accent-green);
+            margin-bottom: 15px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .detail-content {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .tech-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            padding: 8px 16px;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--accent-green);
+            color: var(--accent-green);
+            border-radius: 4px;
+        }
+
+        .security-features {
+            list-style: none;
+        }
+
+        .security-features li {
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+        }
+
+        .security-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .result-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-cyan) 100%);
+            color: var(--bg-primary);
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        /* Experience Section */
+        .experience-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-glow);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-green) 0%, var(--accent-cyan) 100%);
+        }
+
+        .experience-header {
+            margin-bottom: 25px;
+        }
+
+        .company-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .role-title {
+            font-size: 1.2rem;
+            color: var(--accent-green);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .duration {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .achievements {
+            list-style: none;
+        }
+
+        .achievements li {
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .achievements li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-size: 1.2rem;
+        }
+
+        /* Community Section */
+        .community-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .community-header {
+            margin-bottom: 20px;
+        }
+
+        .club-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .club-role {
+            font-size: 1.1rem;
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        .community-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .contact-intro {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 40px 50px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            min-width: 250px;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-green);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--accent-green);
+        }
+
+        .contact-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .contact-value {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+        }
+
+        footer p {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-accent {
+            color: var(--accent-green);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .about-content {
+                padding: 30px;
+            }
+
+            .project-header,
+            .project-screenshots,
+            .project-details {
+                padding: 30px 20px;
+            }
+
+            .screenshot-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-card,
+            .community-card {
+                padding: 30px 20px;
+            }
+
+            .contact-methods {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-card {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-label">System.Init()</div>
+            <h1>Weng Junxi</h1>
+            <p class="hero-tagline">
+                Aspiring Cybersecurity Analyst <span>|</span> FinTech & Risk Management
+            </p>
+            <a href="#about" class="cta-button">VIEW MY WORK</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-label">whoami</div>
+                <h2 class="section-title">About Me</h2>
+            </div>
+            <div class="about-content fade-in">
+                <p>
+                    I'm a final-year <span class="highlight">Business & Financial Technology</span> student at Nanyang
+                    Polytechnic, driven by a mission to secure the financial ecosystems that power our digital economy.
+                </p>
+                <p>
+                    My journey combines the analytical rigor of finance with the technical precision of cybersecurity.
+                    Through hands-on experience with <span class="highlight">SQL, Power BI, and Python</span>, I've
+                    developed a deep understanding of how data flows through financial systems—and more importantly, how
+                    to protect it.
+                </p>
+                <p>
+                    I believe that in an era where financial technology is rapidly evolving, the role of a cybersecurity
+                    analyst isn't just about defense—it's about enabling trust, innovation, and resilience in digital
+                    financial services.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Project Section -->
+    <section id="project">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-label">featured_work</div>
+                <h2 class="section-title">Featured Project</h2>
+            </div>
+
+            <div class="project-card fade-in">
+                <div class="project-header">
+                    <div class="project-tag">Academic Excellence</div>
+                    <h3 class="project-title">Secure Web Application</h3>
+                    <p class="project-subtitle">IT1825 | Building Security-First Inventory Management</p>
+                </div>
+
+                <div class="project-screenshots">
+                    <div class="screenshot-grid">
+                        <div class="screenshot-item">
+                            <img src="images/login_page.png" alt="Secure Login Screen">
+                            <div class="screenshot-caption">Login Screen</div>
+                        </div>
+                        <div class="screenshot-item">
+                            <img src="images/home_page.png" alt="Dashboard Overview">
+                            <div class="screenshot-caption">Dashboard</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-details">
+                    <div class="detail-section">
+                        <h4 class="detail-title">> The Challenge</h4>
+                        <p class="detail-content">
+                            Develop a production-ready inventory management system that prioritizes security from the
+                            ground up. The application needed to handle sensitive business data while defending against
+                            common web vulnerabilities such as SQL injection, cross-site scripting (XSS), and
+                            unauthorized access.
+                        </p>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4 class="detail-title">> The Tech Stack</h4>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Python Flask</span>
+                            <span class="tech-tag">Jinja2 Templates</span>
+                            <span class="tech-tag">Oracle SQL</span>
+                            <span class="tech-tag">Parameterized Queries</span>
+                            <span class="tech-tag">Session Management</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4 class="detail-title">> Security Features Implemented</h4>
+                        <ul class="security-features">
+                            <li><strong>Parameterized SQL Queries:</strong> Implemented prepared statements to
+                                completely eliminate SQL injection vulnerabilities</li>
+                            <li><strong>Input Validation & Sanitization:</strong> Built robust server-side validation to
+                                prevent malicious data entry</li>
+                            <li><strong>Secure Authentication:</strong> Designed session-based authentication with
+                                encrypted password storage</li>
+                            <li><strong>Access Control:</strong> Implemented role-based permissions to restrict
+                                sensitive operations</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4 class="detail-title">> The Result</h4>
+                        <p class="detail-content">
+                            Successfully delivered a secure, scalable web application that demonstrated
+                            professional-grade security practices. The project showcased not only technical
+                            implementation but also a security-first mindset critical for protecting financial systems.
+                        </p>
+                        <div class="result-badge">Grade Achieved: A</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-label">experience.log</div>
+                <h2 class="section-title">Professional Experience</h2>
+            </div>
+
+            <div class="experience-card fade-in">
+                <div class="experience-header">
+                    <h3 class="company-name">DBS Bank</h3>
+                    <p class="role-title">Data Analytics Intern</p>
+                    <p class="duration">2027 - 2028</p>
+                </div>
+                <ul class="achievements">
+                    <li>Analyzed <strong>10,000+ daily transaction records</strong> using SQL to identify patterns and
+                        anomalies in customer behavior</li>
+                    <li>Enhanced fraud detection accuracy by <strong>15%</strong> through development of data-driven
+                        risk indicators and anomaly detection queries</li>
+                    <li>Built interactive <strong>Power BI dashboards</strong> that visualized real-time transaction
+                        trends, enabling faster decision-making for the risk management team</li>
+                    <li>Collaborated with cybersecurity teams to understand threat vectors and translate findings into
+                        actionable data insights</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-label">community_engagement</div>
+                <h2 class="section-title">Community Involvement</h2>
+            </div>
+
+            <div class="community-card fade-in">
+                <div class="community-header">
+                    <h3 class="club-name">SIT Club (Nanyang Polytechnic)</h3>
+                    <p class="club-role">Student Ambassador</p>
+                </div>
+                <p class="community-description">
+                    Served as a Student Ambassador, bridging the gap between emerging technology and student engagement.
+                    Demonstrated the <strong>Apple Vision Pro</strong> to prospective students and visitors, showcasing
+                    how spatial computing and immersive technologies are shaping the future of education and
+                    professional environments. This role strengthened my communication skills and deepened my
+                    appreciation for how technology transforms user experiences.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-label">connect.sh</div>
+                <h2 class="section-title">Let's Connect</h2>
+            </div>
+
+            <div class="contact-content fade-in">
+                <p class="contact-intro">
+                    Interested in collaborating on cybersecurity projects or discussing opportunities in FinTech
+                    security? I'd love to hear from you.
+                </p>
+
+                <div class="contact-methods">
+                    <a href="mailto:wengjxx@gmail.com" class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value">wengjxx@gmail.com</div>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/weng-junxi-739546364/" target="_blank" class="contact-card">
+                        <div class="contact-icon">💼</div>
+                        <div class="contact-label">LinkedIn</div>
+                        <div class="contact-value">Connect with me</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2028 Weng Junxi <span class="footer-accent">|</span> Securing the Future of FinTech</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animation observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && href.length > 1) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
